@@ -46,6 +46,19 @@
   });
   window.addEventListener('mouseleave', function () {
     mouse.active = false;
+    // 鼠标离开页面，立即让所有粒子快速消散（直接清空）
+    particles.length = 0;
+  });
+  // 窗口失焦或切换标签页时也清除，避免残留环绕在最后位置
+  window.addEventListener('blur', function () {
+    mouse.active = false;
+    particles.length = 0;
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      mouse.active = false;
+      particles.length = 0;
+    }
   });
 
   // Touch support (simplified)
